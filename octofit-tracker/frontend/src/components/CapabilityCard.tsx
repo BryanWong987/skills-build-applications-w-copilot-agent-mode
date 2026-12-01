@@ -1,6 +1,6 @@
 import { type ReactNode, useEffect, useState } from 'react';
 import { getJson } from '../api/client.js';
-
+// extraneous comment
 type Props = {
   title: string;
   description: string;

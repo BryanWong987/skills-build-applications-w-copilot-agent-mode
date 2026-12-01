@@ -1,14 +1,28 @@
+import { useCallback } from 'react';
+import { getJson } from '../api/client.js';
 import { CapabilityCard } from './CapabilityCard.js';
+import { useApiResource } from '../hooks/useApiResource.js';
+
+type Team = { name: string; mascot?: string };
+type TeamsResponse = { teams: Team[] };
+
 export default function Teams() {
+  const loadTeams = useCallback(
+    () => getJson<TeamsResponse>('/api/teams'),
+    [],
+  );
+  const { data, error, loading } = useApiResource(loadTeams);
+
   return (
     <CapabilityCard
       title="Teams"
       description="Manage teams and members."
-      path="/api/teams"
-      dataKey="teams"
       emptyText="No teams yet."
+      items={data?.teams ?? null}
+      loading={loading}
+      error={error}
       renderItem={(team) => (
-        <>{String(team.name)}{team.mascot ? ` — ${String(team.mascot)}` : ''}</>
+        <>{team.name}{team.mascot ? ` — ${team.mascot}` : ''}</>
       )}
     />
   );
